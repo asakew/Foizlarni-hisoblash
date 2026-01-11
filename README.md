@@ -29,6 +29,19 @@ go build -o foizlarni-hisoblash main.go
 ./foizlarni-hisoblash
 ```
 
+## Build All Devices
+
+```bash
+go tool dist list
+```
+
+## Build for Docker
+
+```bash
+# Build Docker image
+docker build -t foizlarni-hisoblash .
+```
+
 ## Features
 
 - Calculate percentages for multiple currencies
