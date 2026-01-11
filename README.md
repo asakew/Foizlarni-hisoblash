@@ -39,35 +39,35 @@ go tool dist list
 ### Build for multiple platforms
 ```bash
 # Linux (64-bit)
-GOOS=linux GOARCH=amd64 go build -o app-linux-amd64 main.go
+GOOS=linux GOARCH=amd64 go build -o build/Foiz-kalkulyator-linux-amd64 main.go 
 ```
 ```bash
 # Linux (ARM - Raspberry Pi)
-GOOS=linux GOARCH=arm GOARM=7 go build -o app-linux-arm main.go
+GOOS=linux GOARCH=arm GOARM=7 go build -o build/Foiz-kalkulyator-linux-arm main.go
 ```
 ```bash
 # Linux (ARM64)
-GOOS=linux GOARCH=arm64 go build -o app-linux-arm64 main.go
+GOOS=linux GOARCH=arm64 go build -o build/Foiz-kalkulyator-linux-arm64 main.go
 ```
 ```bash
 # Windows (64-bit)
-GOOS=windows GOARCH=amd64 go build -o app-windows-amd64.exe main.go
+GOOS=windows GOARCH=amd64 go build -o build/Foiz-kalkulyator-windows-amd64.exe main.go
 ```
 ```bash
 # macOS (Intel)
-GOOS=darwin GOARCH=amd64 go build -o app-darwin-amd64 main.go
+GOOS=darwin GOARCH=amd64 go build -o build/Foiz-kalkulyator-darwin-amd64 main.go
 ```
 ```bash
 # macOS (Apple Silicon)
-GOOS=darwin GOARCH=arm64 go build -o app-darwin-arm64 main.go
+GOOS=darwin GOARCH=arm64 go build -o build/Foiz-kalkulyator-darwin-arm64 main.go
 ```
 ```bash
 # Android (requires gomobile)
-GOOS=android GOARCH=arm64 go build -o app-android-arm64 main.go
+GOOS=android GOARCH=arm64 go build -o build/Foiz-kalkulyator-android-arm64 main.go
 ```
 ```bash
 # iOS (requires gomobile)
-GOOS=ios GOARCH=arm64 go build -o app-ios-arm64 main.go
+GOOS=ios GOARCH=arm64 go build -o build/Foiz-kalkulyator-ios-arm64 main.go
 ````
 
 ______________________________________________________________________________
