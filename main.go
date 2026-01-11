@@ -29,7 +29,8 @@ func main() {
 	app.Get("/", func(c *fiber.Ctx) error {
 		// Render index
 		return c.Render("index", fiber.Map{
-			"Title": "Hello, World!",
+			"pageTitle": "Foizlarni hisoblash",
+			"Title":     "Foiz Kalkulyatori",
 		})
 	})
 
