@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="{{.Lang}}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -39,15 +39,20 @@
 <body class="bg-light">
 
 <main class="container mt-5 text-center">
+    <div class="mb-3">
+        <a href="/uz" class="btn btn-{{if eq .Lang "uz"}}primary{{else}}outline-primary{{end}} mx-1">O'zbek</a>
+        <a href="/ru" class="btn btn-{{if eq .Lang "ru"}}primary{{else}}outline-primary{{end}} mx-1">Русский</a>
+        <a href="/en" class="btn btn-{{if eq .Lang "en"}}primary{{else}}outline-primary{{end}} mx-1">English</a>
+    </div>
     <h1 class="fw-bold text-uppercase display-2 mb-4">{{.Title}}:</h1>
 
     <div class="row">
         <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
             <div class="card border-0 shadow rounded-4">
                 <div class="card-body">
-                    <h2 class="card-title">O'zbekiston So'mi (UZS)</h2>
-                    <input id="total-uzs" type="number" class="form-control mb-2" placeholder="Summa UZS - ni yozing...">
-                    <input id="percentage-uzs" type="number" class="form-control mb-2" placeholder="Foiz %...">
+                    <h2 class="card-title">{{.T.UZSName}}</h2>
+                    <input id="total-uzs" type="number" class="form-control mb-2" placeholder="{{.T.EnterAmount}}">
+                    <input id="percentage-uzs" type="number" class="form-control mb-2" placeholder="{{.T.EnterPercent}}">
                     <h4 id="result-uzs" class="text-success mt-3"></h4>
                 </div>
             </div>
@@ -56,9 +61,9 @@
         <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
             <div class="card border-0 shadow rounded-4">
                 <div class="card-body">
-                    <h2 class="card-title">Rossiya Rubl (RUB)</h2>
-                    <input id="total-rub" type="number" class="form-control mb-2" placeholder="Summa RUB">
-                    <input id="percentage-rub" type="number" class="form-control mb-2" placeholder="Foiz">
+                    <h2 class="card-title">{{.T.RUBName}}</h2>
+                    <input id="total-rub" type="number" class="form-control mb-2" placeholder="{{.T.EnterAmount}}">
+                    <input id="percentage-rub" type="number" class="form-control mb-2" placeholder="{{.T.EnterPercent}}">
                     <h4 id="result-rub" class="text-success mt-3"></h4>
                 </div>
             </div>
@@ -67,9 +72,9 @@
         <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
             <div class="card border-0 shadow rounded-4">
                 <div class="card-body">
-                    <h2 class="card-title">AQSh Dollari (USD)</h2>
-                    <input id="total-usd" type="number" class="form-control mb-2" placeholder="Summa USD">
-                    <input id="percentage-usd" type="number" class="form-control mb-2" placeholder="Foiz">
+                    <h2 class="card-title">{{.T.USDName}}</h2>
+                    <input id="total-usd" type="number" class="form-control mb-2" placeholder="{{.T.EnterAmount}}">
+                    <input id="percentage-usd" type="number" class="form-control mb-2" placeholder="{{.T.EnterPercent}}">
                     <h4 id="result-usd" class="text-success mt-3"></h4>
                 </div>
             </div>
@@ -78,9 +83,9 @@
         <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
             <div class="card border-0 shadow rounded-4">
                 <div class="card-body">
-                    <h2 class="card-title">Yevro (EUR)</h2>
-                    <input id="total-eur" type="number" class="form-control mb-2" placeholder="Summa EUR">
-                    <input id="percentage-eur" type="number" class="form-control mb-2" placeholder="Foiz">
+                    <h2 class="card-title">{{.T.EURName}}</h2>
+                    <input id="total-eur" type="number" class="form-control mb-2" placeholder="{{.T.EnterAmount}}">
+                    <input id="percentage-eur" type="number" class="form-control mb-2" placeholder="{{.T.EnterPercent}}">
                     <h4 id="result-eur" class="text-success mt-3"></h4>
                 </div>
             </div>
@@ -89,9 +94,9 @@
         <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
             <div class="card border-0 shadow rounded-4">
                 <div class="card-body">
-                    <h2 class="card-title">Yapon Iyena (JPY)</h2>
-                    <input id="total-jpy" type="number" class="form-control mb-2" placeholder="Summa JPY">
-                    <input id="percentage-jpy" type="number" class="form-control mb-2" placeholder="Foiz">
+                    <h2 class="card-title">{{.T.JPYName}}</h2>
+                    <input id="total-jpy" type="number" class="form-control mb-2" placeholder="{{.T.EnterAmount}}">
+                    <input id="percentage-jpy" type="number" class="form-control mb-2" placeholder="{{.T.EnterPercent}}">
                     <h4 id="result-jpy" class="text-success mt-3"></h4>
                 </div>
             </div>
@@ -100,9 +105,9 @@
         <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
             <div class="card border-0 shadow rounded-4">
                 <div class="card-body">
-                    <h2 class="card-title">Yangi Zeland Doli (NZD)</h2>
-                    <input id="total-nzd" type="number" class="form-control mb-2" placeholder="Summa NZD">
-                    <input id="percentage-nzd" type="number" class="form-control mb-2" placeholder="Foiz">
+                    <h2 class="card-title">{{.T.NZDName}}</h2>
+                    <input id="total-nzd" type="number" class="form-control mb-2" placeholder="{{.T.EnterAmount}}">
+                    <input id="percentage-nzd" type="number" class="form-control mb-2" placeholder="{{.T.EnterPercent}}">
                     <h4 id="result-nzd" class="text-success mt-3"></h4>
                 </div>
             </div>
@@ -111,9 +116,9 @@
         <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
             <div class="card border-0 shadow rounded-4">
                 <div class="card-body">
-                    <h2 class="card-title">Avstraliya Doli (AUD)</h2>
-                    <input id="total-aud" type="number" class="form-control mb-2" placeholder="Summa AUD">
-                    <input id="percentage-aud" type="number" class="form-control mb-2" placeholder="Foiz">
+                    <h2 class="card-title">{{.T.AUDName}}</h2>
+                    <input id="total-aud" type="number" class="form-control mb-2" placeholder="{{.T.EnterAmount}}">
+                    <input id="percentage-aud" type="number" class="form-control mb-2" placeholder="{{.T.EnterPercent}}">
                     <h4 id="result-aud" class="text-success mt-3"></h4>
                 </div>
             </div>
@@ -122,9 +127,9 @@
         <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
             <div class="card border-0 shadow rounded-4">
                 <div class="card-body">
-                    <h2 class="card-title">Shveysariya Franki (CHF)</h2>
-                    <input id="total-chf" type="number" class="form-control mb-2" placeholder="Summa CHF">
-                    <input id="percentage-chf" type="number" class="form-control mb-2" placeholder="Foiz">
+                    <h2 class="card-title">{{.T.CHFName}}</h2>
+                    <input id="total-chf" type="number" class="form-control mb-2" placeholder="{{.T.EnterAmount}}">
+                    <input id="percentage-chf" type="number" class="form-control mb-2" placeholder="{{.T.EnterPercent}}">
                     <h4 id="result-chf" class="text-success mt-3"></h4>
                 </div>
             </div>
@@ -133,9 +138,9 @@
         <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
             <div class="card border-0 shadow rounded-4">
                 <div class="card-body">
-                    <h2 class="card-title">Britaniya Funt (GBP)</h2>
-                    <input id="total-gbp" type="number" class="form-control mb-2" placeholder="Summa GBP">
-                    <input id="percentage-gbp" type="number" class="form-control mb-2" placeholder="Foiz">
+                    <h2 class="card-title">{{.T.GBPName}}</h2>
+                    <input id="total-gbp" type="number" class="form-control mb-2" placeholder="{{.T.EnterAmount}}">
+                    <input id="percentage-gbp" type="number" class="form-control mb-2" placeholder="{{.T.EnterPercent}}">
                     <h4 id="result-gbp" class="text-success mt-3"></h4>
                 </div>
             </div>
