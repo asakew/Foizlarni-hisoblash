@@ -11,7 +11,7 @@ import (
 
 func main() {
 	// Create a new engine
-	engine := html.New("./templates", ".html")
+	engine := html.New("./", ".html")
 
 	// Create a new Fiber instance with custom configuration
 	app := fiber.New(fiber.Config{
