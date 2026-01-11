@@ -12,7 +12,8 @@ Turli valyutalar uchun foiz kalkulyatori / Percentage calculator for different c
 ```bash
 # Install Go dependencies
 go mod download
-
+```
+```bash
 # Run the server
 go run main.go
 ```
@@ -24,7 +25,8 @@ Server will start at `http://localhost:3000`
 ```bash
 # Build binary
 go build -o foizlarni-hisoblash main.go
-
+```
+```bash
 # Run binary
 ./foizlarni-hisoblash
 ```
@@ -38,25 +40,32 @@ go tool dist list
 ```bash
 # Linux (64-bit)
 GOOS=linux GOARCH=amd64 go build -o app-linux-amd64 main.go
-
+```
+```bash
 # Linux (ARM - Raspberry Pi)
 GOOS=linux GOARCH=arm GOARM=7 go build -o app-linux-arm main.go
-
+```
+```bash
 # Linux (ARM64)
 GOOS=linux GOARCH=arm64 go build -o app-linux-arm64 main.go
-
+```
+```bash
 # Windows (64-bit)
 GOOS=windows GOARCH=amd64 go build -o app-windows-amd64.exe main.go
-
+```
+```bash
 # macOS (Intel)
 GOOS=darwin GOARCH=amd64 go build -o app-darwin-amd64 main.go
-
+```
+```bash
 # macOS (Apple Silicon)
 GOOS=darwin GOARCH=arm64 go build -o app-darwin-arm64 main.go
-
+```
+```bash
 # Android (requires gomobile)
 GOOS=android GOARCH=arm64 go build -o app-android-arm64 main.go
-
+```
+```bash
 # iOS (requires gomobile)
 GOOS=ios GOARCH=arm64 go build -o app-ios-arm64 main.go
 ````
