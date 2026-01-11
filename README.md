@@ -29,12 +29,39 @@ go build -o foizlarni-hisoblash main.go
 ./foizlarni-hisoblash
 ```
 
-## Build All Devices
-
+### List all supported OS/ARCH combinations
 ```bash
 go tool dist list
 ```
 
+### Build for multiple platforms
+```bash
+# Linux (64-bit)
+GOOS=linux GOARCH=amd64 go build -o app-linux-amd64 main.go
+
+# Linux (ARM - Raspberry Pi)
+GOOS=linux GOARCH=arm GOARM=7 go build -o app-linux-arm main.go
+
+# Linux (ARM64)
+GOOS=linux GOARCH=arm64 go build -o app-linux-arm64 main.go
+
+# Windows (64-bit)
+GOOS=windows GOARCH=amd64 go build -o app-windows-amd64.exe main.go
+
+# macOS (Intel)
+GOOS=darwin GOARCH=amd64 go build -o app-darwin-amd64 main.go
+
+# macOS (Apple Silicon)
+GOOS=darwin GOARCH=arm64 go build -o app-darwin-arm64 main.go
+
+# Android (requires gomobile)
+GOOS=android GOARCH=arm64 go build -o app-android-arm64 main.go
+
+# iOS (requires gomobile)
+GOOS=ios GOARCH=arm64 go build -o app-ios-arm64 main.go
+````
+
+______________________________________________________________________________
 ## Build for Docker
 
 ```bash
