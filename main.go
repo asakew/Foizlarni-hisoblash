@@ -22,6 +22,9 @@ func main() {
 		StrictRouting: true, // Enable strict routing + distinguish /route and /route/
 	})
 
+	// Serve static from the "public" directory
+	app.Static("/static", "./public")
+
 	app.Use(recover.New()) // Recover from panics
 	app.Use(logger.New())  // Log requests
 
